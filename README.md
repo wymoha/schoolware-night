@@ -52,6 +52,8 @@ Klik daarna in `chrome://extensions` op de herlaadknop van de extensie.
 
 Daarnaast tekent `content.js` een dunne koperen lijn op het huidige uur in de agenda van vandaag. Daarvoor kijkt het alleen naar de klok en naar waar de uurlabels op het scherm staan. Het leest niets persoonlijks en verstuurt niets.
 
+Tot slot zoekt `content.js` naar plekjes die Schoolware nog wit of lichtgrijs kleurt, en maakt die donker. Daarvoor kijkt het alleen naar kleuren en afmetingen van elementen, nooit naar de inhoud.
+
 ## Licentie
 
 [MIT](LICENSE)

@@ -3,8 +3,22 @@ let enabled = true;
 
 const isRapport = () => /rapport/i.test(location.pathname + location.hash);
 
+var lastSweep = 0;
+var sweepTimer = 0;
+
+function scheduleSweep() {
+  if (sweepTimer || !document.body) return;
+  const wait = Math.max(0, 700 - (Date.now() - (lastSweep || 0)));
+  sweepTimer = setTimeout(() => {
+    sweepTimer = 0;
+    lastSweep = Date.now();
+    darkenLeftovers();
+  }, wait);
+}
+
 const apply = () => {
   root.classList.toggle("swr-on", enabled && !isRapport());
+  scheduleSweep();
 };
 
 apply();
@@ -73,8 +87,40 @@ const placeNowLine = () => {
   if (line.style.width !== width) line.style.width = width;
 };
 
+const skipTags = new Set(["IMG", "SVG", "VIDEO", "CANVAS", "PICTURE", "IFRAME", "INPUT", "OPTION", "HTML", "BODY", "SCRIPT", "STYLE"]);
+
+const parseColor = (value) => {
+  const match = value.match(/rgba?\(([^)]+)\)/);
+  if (!match) return null;
+  const [r, g, b, a = "1"] = match[1].split(/[,\s/]+/).filter(Boolean);
+  return { light: (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255, alpha: parseFloat(a) };
+};
+
+const hasOwnText = (el) => [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
+
+const darkenLeftovers = () => {
+  if (!root.classList.contains("swr-on") || document.hidden) return;
+  for (const el of document.body.getElementsByTagName("*")) {
+    if (skipTags.has(el.tagName.toUpperCase()) || el.closest("svg")) continue;
+    const style = getComputedStyle(el);
+    if (!el.classList.contains("swr-auto")) {
+      const bg = parseColor(style.backgroundColor);
+      if (bg && bg.alpha > 0.5 && bg.light > 0.75 && el.offsetWidth > 6 && el.offsetHeight > 6) {
+        el.classList.add("swr-auto");
+      }
+    }
+    if (!el.classList.contains("swr-auto-ink") && hasOwnText(el)) {
+      const fg = parseColor(style.color);
+      if (fg && fg.alpha > 0.5 && fg.light < 0.3) el.classList.add("swr-auto-ink");
+    }
+  }
+};
+
+
+
 let queued = false;
 const observer = new MutationObserver(() => {
+  scheduleSweep();
   if (queued) return;
   queued = true;
   requestAnimationFrame(() => {
@@ -84,8 +130,9 @@ const observer = new MutationObserver(() => {
 });
 
 const startNowLine = () => {
-  observer.observe(document.body, { childList: true, subtree: true });
+  observer.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
   placeNowLine();
+  scheduleSweep();
   setInterval(placeNowLine, 60000);
 };
 

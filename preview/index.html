@@ -2082,6 +2082,17 @@ html.swr-on body :where(div, span, button, a, li, label)[style*="background"]:wh
   color: var(--swr-ink) !important;
 }
 
+html.swr-on body .swr-auto:not(#swr-x) {
+  background-color: var(--swr-card) !important;
+  background-image: none !important;
+  border-color: var(--swr-line) !important;
+  color: var(--swr-ink) !important;
+}
+
+html.swr-on body .swr-auto-ink:not(#swr-x) {
+  color: var(--swr-ink) !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html.swr-on body .agenda-punt.wp-blok:not(#swr-x),
   html.swr-on body .agenda-punt.wp-blok:not(#swr-x)::before {
