@@ -1752,6 +1752,69 @@ html.swr-on body :is(.default-button, .group-button, [class*="filter"]) :is([cla
   color: #e3c68b !important;
 }
 
+html.swr-on body .ivdpwa-top:not(#swr-x) {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+  background: transparent !important;
+}
+
+html.swr-on body .ivdpwa-badge:not(#swr-x) {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  padding: 3px 11px !important;
+  border: 1px solid rgba(201, 164, 92, 0.4) !important;
+  border-radius: 999px !important;
+  background: var(--swr-brass-soft) !important;
+  color: #e3c68b !important;
+  font-family: var(--swr-sans) !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+html.swr-on body .ivdpwa-badge .ivdpwa-i:not(#swr-x) {
+  color: inherit !important;
+  background: transparent !important;
+}
+
+html.swr-on body .ivdpwa-date:not(#swr-x) {
+  font-family: var(--swr-sans) !important;
+  font-size: 12px !important;
+  color: var(--swr-ink-faint) !important;
+}
+
+html.swr-on body .ivdpwa-auteur:not(#swr-x) {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  background: transparent !important;
+}
+
+html.swr-on body .ivdpwa-auteur > span:not(#swr-x) {
+  color: var(--swr-ink) !important;
+  font-weight: 600 !important;
+}
+
+html.swr-on body .ivdpwa-avatar:not(#swr-x) {
+  display: grid !important;
+  place-items: center !important;
+  flex: none !important;
+  width: 40px !important;
+  height: 40px !important;
+  border-radius: 50% !important;
+  background: #2a2723 !important;
+  border: 1px solid rgba(201, 164, 92, 0.45) !important;
+  color: var(--swr-ink) !important;
+  font-family: var(--swr-serif) !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.06em;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html.swr-on body .agenda-punt.wp-blok:not(#swr-x),
   html.swr-on body .agenda-punt.wp-blok:not(#swr-x)::before {
