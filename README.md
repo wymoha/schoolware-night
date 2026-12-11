@@ -50,6 +50,8 @@ Klik daarna in `chrome://extensions` op de herlaadknop van de extensie.
 
 `content.js` zet één klasse op de pagina of haalt ze weg, afhankelijk van de schakelaar. Alle regels in `theme.css` hangen aan die klasse, dus als je het thema uitzet, krijg je meteen de originele pagina terug.
 
+Daarnaast tekent `content.js` een dunne koperen lijn op het huidige uur in de agenda van vandaag. Daarvoor kijkt het alleen naar de klok en naar waar de uurlabels op het scherm staan. Het leest niets persoonlijks en verstuurt niets.
+
 ## Licentie
 
 [MIT](LICENSE)

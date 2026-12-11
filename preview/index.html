@@ -1652,6 +1652,50 @@ html.swr-on body .pwa-filter-field label:not(#swr-x) {
   font-size: 12px !important;
 }
 
+.swr-now {
+  display: none;
+}
+
+html.swr-on .swr-now {
+  position: absolute;
+  z-index: 5;
+  display: block;
+  height: 0;
+  border: 0 !important;
+  border-top: 2px solid var(--swr-brass) !important;
+  pointer-events: none;
+  filter: drop-shadow(0 0 4px rgba(201, 164, 92, 0.5));
+}
+
+html.swr-on .swr-now::before {
+  content: "";
+  position: absolute;
+  left: -5px;
+  top: -6px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--swr-brass);
+}
+
+html.swr-on body::after {
+  content: "Made by Mohammed Chaib ;)";
+  position: fixed;
+  right: 14px;
+  bottom: 10px;
+  z-index: 2147483000;
+  padding: 3px 10px;
+  border: 1px solid var(--swr-line);
+  border-radius: 999px;
+  background: rgba(22, 21, 19, 0.85);
+  color: var(--swr-ink-faint);
+  font-family: var(--swr-serif);
+  font-size: 11px;
+  font-style: italic;
+  letter-spacing: 0.03em;
+  pointer-events: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html.swr-on body .agenda-punt.wp-blok:not(#swr-x),
   html.swr-on body .agenda-punt.wp-blok:not(#swr-x)::before {
