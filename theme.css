@@ -1662,6 +1662,12 @@ html.swr-on body .selectedRecord-container .white-background:not(#swr-x) {
   background: transparent !important;
 }
 
+html.swr-on body .selectedRecord-container .message-header-fixed > .col:not(#swr-x) {
+  max-width: calc(68ch + 16px);
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
 html.swr-on body .selectedRecord-container .message-header-fixed:not(#swr-x) {
   padding-bottom: 14px !important;
   border-bottom: 1px solid var(--swr-line) !important;
@@ -1682,6 +1688,10 @@ html.swr-on body .selectedRecord-container .replyMessageContainer .text:not(#swr
 
 html.swr-on body .selectedRecord-container .details:not(#swr-x) {
   max-width: 68ch;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding-left: 8px !important;
+  padding-right: 8px !important;
   font-size: 15px !important;
   line-height: 1.65 !important;
 }
