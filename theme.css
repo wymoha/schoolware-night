@@ -956,6 +956,31 @@ html.swr-on body .agenda-punt .wp-chip:not(#swr-x) {
   }
 }
 
+html.swr-on .header-day-selection:has(.wp-TOETS:not(.wp-klaar)) > div:not(.moment-to-day) {
+  position: relative;
+  color: #e3c68b !important;
+}
+
+html.swr-on .header-day-selection:has(.wp-TOETS:not(.wp-klaar)) > div:not(.moment-to-day)::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -3px;
+  width: 18px;
+  height: 2px;
+  margin-left: -9px;
+  border-radius: 2px;
+  background: var(--swr-brass);
+}
+
+html.swr-on .header-day-selection:has(.wp-TOETS:not(.wp-klaar)) {
+  box-shadow: inset 0 -2px 0 rgba(201, 164, 92, 0.25) !important;
+}
+
+html.swr-on .day-column.is-vandaag .header-day-selection:has(.wp-TOETS:not(.wp-klaar)) {
+  box-shadow: inset 0 0 0 1px rgba(201, 164, 92, 0.45), inset 0 -2px 0 var(--swr-brass) !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html.swr-on body .agenda-punt.wp-blok:not(#swr-x),
   html.swr-on body .agenda-punt.wp-blok:not(#swr-x)::before {
