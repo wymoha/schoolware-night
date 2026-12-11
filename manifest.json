@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "Schoolware Night",
+  "version": "1.0.0",
+  "description": "A quiet, dark reskin of the Schoolware agenda. Cosmetic and local only.",
+  "permissions": ["storage"],
+  "action": {
+    "default_title": "Schoolware Night",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://kov.schoolware.be/webleerling/*"],
+      "css": ["theme.css"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ]
+}
