@@ -1645,6 +1645,103 @@ html.swr-on body::after {
   pointer-events: none;
 }
 
+html.swr-on body .selectedRecord-container .timelapse-item .cbp_tmlabel:not(#swr-x),
+html.swr-on body .selectedRecord-container .timelapse-item:focus-within .cbp_tmlabel:not(#swr-x) {
+  padding: 22px 28px 26px !important;
+  background-color: var(--swr-card) !important;
+  border: 1px solid var(--swr-line) !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+}
+
+html.swr-on body .selectedRecord-container .timelapse-item:hover .cbp_tmlabel:not(#swr-x) {
+  background-color: var(--swr-card) !important;
+}
+
+html.swr-on body .selectedRecord-container .white-background:not(#swr-x) {
+  background: transparent !important;
+}
+
+html.swr-on body .selectedRecord-container .message-header-fixed:not(#swr-x) {
+  padding-bottom: 14px !important;
+  border-bottom: 1px solid var(--swr-line) !important;
+}
+
+html.swr-on body .selectedRecord-container .important-content:not(#swr-x) {
+  font-family: var(--swr-serif) !important;
+  font-size: 24px !important;
+  font-weight: 600 !important;
+  line-height: 1.25 !important;
+  white-space: normal !important;
+  color: var(--swr-ink) !important;
+}
+
+html.swr-on body .selectedRecord-container .replyMessageContainer .text:not(#swr-x) {
+  color: var(--swr-ink-faint) !important;
+}
+
+html.swr-on body .selectedRecord-container .details:not(#swr-x) {
+  max-width: 68ch;
+  font-size: 15px !important;
+  line-height: 1.65 !important;
+}
+
+html.swr-on body .selectedRecord-container .details *:not(#swr-x) {
+  color: var(--swr-ink) !important;
+  background-color: transparent !important;
+}
+
+html.swr-on body .selectedRecord-container .details p:not(#swr-x) {
+  margin: 0 0 0.7em !important;
+}
+
+html.swr-on body .selectedRecord-container .details :is(a, a *, u):not(#swr-x) {
+  color: #e3c68b !important;
+  text-decoration: underline !important;
+  text-decoration-color: rgba(201, 164, 92, 0.5) !important;
+  text-underline-offset: 3px;
+}
+
+html.swr-on body .selectedRecord-container .details :is(strong, b):not(#swr-x) {
+  font-weight: 700 !important;
+}
+
+html.swr-on body .heading-2:not(#swr-x) {
+  font-family: var(--swr-serif) !important;
+  color: var(--swr-ink) !important;
+}
+
+html.swr-on body [class*="ivpwa"]:is([class*="typ"], [class*="badge"], [class*="pill"], [class*="tag"], [class*="cat"], [class*="soort"]):not(#swr-x) {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  padding: 2px 10px !important;
+  border: 1px solid rgba(201, 164, 92, 0.4) !important;
+  border-radius: 999px !important;
+  background: var(--swr-brass-soft) !important;
+  color: #e3c68b !important;
+}
+
+html.swr-on body [class*="ivpwa"]:is([class*="typ"], [class*="badge"], [class*="pill"], [class*="tag"], [class*="cat"], [class*="soort"]) *:not(#swr-x) {
+  background: transparent !important;
+  color: inherit !important;
+}
+
+html.swr-on body [class*="ivpwa"]:is([class*="av"], [class*="init"], [class*="foto"], [class*="photo"]):not([class*="ivpwa-bd"]):not(#swr-x) {
+  background: rgba(233, 225, 210, 0.06) !important;
+  border: 1px solid rgba(233, 225, 210, 0.2) !important;
+  color: var(--swr-ink) !important;
+}
+
+html.swr-on body [class*="ivpwa"]:is([class*="av"], [class*="init"], [class*="foto"], [class*="photo"]):not([class*="ivpwa-bd"]) *:not(#swr-x) {
+  color: var(--swr-ink) !important;
+}
+
+html.swr-on body :is(.default-button, .group-button, [class*="filter"]) :is([class*="count"], [class*="aantal"], [class*="badge"], [class*="number"], [class*="num"], .label ~ span):not(#swr-x) {
+  background: transparent !important;
+  color: #e3c68b !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html.swr-on body .agenda-punt.wp-blok:not(#swr-x),
   html.swr-on body .agenda-punt.wp-blok:not(#swr-x)::before {
