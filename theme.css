@@ -1997,6 +1997,40 @@ html.swr-on body .bestanden-chips-container .w-chip i:not(#swr-x) {
   color: var(--swr-brass) !important;
 }
 
+html.swr-on body .pwa-filter-icon-btn:not(#swr-x) {
+  display: grid !important;
+  place-items: center !important;
+  min-width: 40px !important;
+  min-height: 40px !important;
+  border-radius: 10px !important;
+  background-color: var(--swr-card) !important;
+  border: 1px solid rgba(233, 225, 210, 0.14) !important;
+  color: var(--swr-ink-soft) !important;
+  filter: none !important;
+}
+
+html.swr-on body .pwa-filter-icon-btn:not(#swr-x):hover {
+  border-color: rgba(201, 164, 92, 0.55) !important;
+}
+
+html.swr-on body .pwa-filter-icon-btn i:not(#swr-x) {
+  background: transparent !important;
+  color: inherit !important;
+}
+
+html.swr-on body :where([class*="icon-btn"], [class*="btn-icon-"], [class*="filter-btn"], [class*="-chip"], [class*="chip-"], [class*="pill"], [class*="avatar"], [class*="toolbar-btn"]):where(:not(i, svg, img, [class*="wp-"], [class*="af-"], [class*="pwa-evaluation"], [class*="ivdpwa"], [class*="ivpwa"], [class*="danger"], [class*="success"], [class*="warning"], [class*="primary"], [style*="background"])) {
+  background-color: var(--swr-card) !important;
+  border-color: rgba(233, 225, 210, 0.14) !important;
+  color: var(--swr-ink) !important;
+  filter: none !important;
+}
+
+html.swr-on body :where(div, span, button, a, li, label)[style*="background"]:where([style*="rgb(255, 255, 255)"], [style*="rgb(250,"], [style*="rgb(248,"], [style*="rgb(245,"], [style*="rgb(240,"], [style*="rgb(241,"], [style*="rgb(239,"], [style*="rgb(238,"], [style*="#fff" i], [style*="white" i]) {
+  background-color: var(--swr-card) !important;
+  background-image: none !important;
+  color: var(--swr-ink) !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html.swr-on body .agenda-punt.wp-blok:not(#swr-x),
   html.swr-on body .agenda-punt.wp-blok:not(#swr-x)::before {
