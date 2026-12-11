@@ -25,7 +25,7 @@ body{margin:0;font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif
 .wp-lok,.wp-init{font-size:11px;color:#555}
 .wp-chip{display:inline-block;margin-top:4px;padding:1px 6px;border-radius:4px;background:#fff;font-size:11px}
 .wp-TOETS{background:#fde2e2}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-bottom:14px}.wp-tegel{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid #e3e5e8;border-radius:8px;padding:16px}.wp-mw{display:flex;gap:6px;margin-left:auto}.wp-mc{display:flex;flex-direction:column;align-items:center;font-size:11px}.wp-st i{display:block;width:6px;height:6px;border-radius:50%;background:#d33}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
 .pwa-evaluation-body{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#fff;border:1px solid #e3e5e8;border-radius:6px;padding:12px}
 .pwa-evaluation-score-big{font-size:20px;font-weight:700}
 .pwa-evaluation-ring-wrap{position:relative;width:54px;height:54px}
@@ -1207,6 +1207,170 @@ html.swr-on body :is(a, button, [role="button"], [role="checkbox"], [tabindex]:n
   border-radius: 6px;
 }
 
+html.swr-on body :has(> .wp-tegel):not(#swr-x) {
+  gap: 8px !important;
+  min-height: 0 !important;
+  padding-top: 4px !important;
+  padding-bottom: 4px !important;
+}
+
+html.swr-on body .wp-tegel:not(#swr-x) {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  min-height: 0 !important;
+  height: auto !important;
+  padding: 7px 12px !important;
+  background-color: var(--swr-card) !important;
+  border: 1px solid var(--swr-line) !important;
+  border-radius: 9px !important;
+  box-shadow: none !important;
+  color: var(--swr-ink) !important;
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+html.swr-on body .wp-tegel:not(#swr-x):hover,
+html.swr-on body .wp-tegel[aria-pressed="true"]:not(#swr-x) {
+  background-color: var(--swr-card-hover) !important;
+  border-color: rgba(201, 164, 92, 0.4) !important;
+}
+
+html.swr-on body .wp-tegel.wp-leeg:not(#swr-x) {
+  opacity: 0.55;
+}
+
+html.swr-on body .wp-tegel .wp-ib:not(#swr-x) {
+  flex: none !important;
+  display: grid !important;
+  place-items: center !important;
+  width: 26px !important;
+  height: 26px !important;
+  border-radius: 7px !important;
+  background: rgba(233, 225, 210, 0.06) !important;
+  border: 1px solid var(--swr-line) !important;
+  filter: none !important;
+}
+
+html.swr-on body .wp-tegel .wp-ib i:not(#swr-x) {
+  font-size: 12px !important;
+  color: var(--swr-ink-soft) !important;
+}
+
+html.swr-on body .wp-tegel.wp-TOETS .wp-ib:not(#swr-x) {
+  background: var(--swr-brass-soft) !important;
+  border-color: rgba(201, 164, 92, 0.35) !important;
+}
+
+html.swr-on body .wp-tegel.wp-TOETS .wp-ib i:not(#swr-x) {
+  color: var(--swr-brass) !important;
+}
+
+html.swr-on body .wp-tegel.wp-AANDACHTSPUNT .wp-ib i:not(#swr-x) {
+  color: #dc9a86 !important;
+}
+
+html.swr-on body .wp-tegel .wp-tx:not(#swr-x) {
+  display: flex !important;
+  align-items: baseline !important;
+  gap: 10px !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  background: transparent !important;
+}
+
+html.swr-on body .wp-tegel .wp-num:not(#swr-x) {
+  display: flex !important;
+  align-items: baseline !important;
+  gap: 6px !important;
+  margin: 0 !important;
+  font-family: var(--swr-serif) !important;
+  font-size: 18px !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+  color: var(--swr-ink) !important;
+  white-space: nowrap !important;
+  font-variant-numeric: tabular-nums;
+}
+
+html.swr-on body .wp-tegel .wp-num span:not(#swr-x) {
+  font-family: var(--swr-sans) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  color: var(--swr-ink-soft) !important;
+}
+
+html.swr-on body .wp-tegel.wp-TOETS .wp-num span:not(#swr-x) {
+  color: #e3c68b !important;
+}
+
+html.swr-on body .wp-tegel .wp-s:not(#swr-x) {
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+  min-width: 0 !important;
+  font-family: var(--swr-sans) !important;
+  font-size: 11.5px !important;
+  color: var(--swr-ink-faint) !important;
+}
+
+html.swr-on body .wp-tegel .wp-mw:not(#swr-x) {
+  flex: none !important;
+  display: flex !important;
+  align-items: flex-end !important;
+  gap: 5px !important;
+  margin-left: auto !important;
+  padding-left: 10px !important;
+  border-left: 1px solid var(--swr-line) !important;
+  background: transparent !important;
+}
+
+html.swr-on body .wp-tegel .wp-mc:not(#swr-x) {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 2px !important;
+  background: transparent !important;
+}
+
+html.swr-on body .wp-tegel .wp-st:not(#swr-x) {
+  display: flex !important;
+  flex-direction: column-reverse !important;
+  align-items: center !important;
+  gap: 2px !important;
+  min-height: 0 !important;
+  background: transparent !important;
+}
+
+html.swr-on body .wp-tegel .wp-st i:not(#swr-x) {
+  display: block !important;
+  width: 5px !important;
+  height: 5px !important;
+  border-radius: 50% !important;
+  border: 0 !important;
+  background: var(--swr-ink-soft) !important;
+}
+
+html.swr-on body .wp-tegel.wp-TOETS .wp-st i:not(#swr-x) {
+  background: var(--swr-brass) !important;
+}
+
+html.swr-on body .wp-tegel .wp-st i.wp-klaar:not(#swr-x) {
+  background: transparent !important;
+  box-shadow: inset 0 0 0 1px var(--swr-ink-faint) !important;
+}
+
+html.swr-on body .wp-tegel .wp-mc b:not(#swr-x) {
+  font-family: var(--swr-sans) !important;
+  font-size: 9.5px !important;
+  font-weight: 600 !important;
+  line-height: 1 !important;
+  color: var(--swr-ink-faint) !important;
+}
+
+html.swr-on body .wp-tegel .wp-mc b.wp-nu:not(#swr-x) {
+  color: #e3c68b !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html.swr-on body .agenda-punt.wp-blok:not(#swr-x),
   html.swr-on body .agenda-punt.wp-blok:not(#swr-x)::before {
@@ -1227,7 +1391,7 @@ html.swr-on .agenda-punt.wp-blok:hover{transform:none}
 <button id="flip" type="button" aria-pressed="true">Night is on</button>
 </header>
 <main class="wrap">
-<section><h2>Agenda</h2><div class="week x-columns" id="week"></div></section>
+<section><h2>Agenda</h2><div class="tiles"><div class="wp-tegel wp-TOETS" role="button" tabindex="0"><span class="wp-ib"><i></i></span><div class="wp-tx"><div class="wp-num">2<span>Toetsen</span></div><div class="wp-s">1 nog te gaan</div></div><div class="wp-mw"><div class="wp-mc"><div class="wp-st"></div><b class="">M</b></div><div class="wp-mc"><div class="wp-st"><i class="wp-klaar"></i></div><b class="">D</b></div><div class="wp-mc"><div class="wp-st"></div><b class="">W</b></div><div class="wp-mc"><div class="wp-st"><i></i></div><b class="">D</b></div><div class="wp-mc"><div class="wp-st"></div><b class="wp-nu">V</b></div></div></div><div class="wp-tegel wp-TAAK" role="button" tabindex="0"><span class="wp-ib"><i></i></span><div class="wp-tx"><div class="wp-num">2<span>Taken</span></div><div class="wp-s">1 van 2 afgewerkt</div></div><div class="wp-mw"><div class="wp-mc"><div class="wp-st"><i class="wp-klaar"></i></div><b class="">M</b></div><div class="wp-mc"><div class="wp-st"></div><b class="">D</b></div><div class="wp-mc"><div class="wp-st"><i></i></div><b class="">W</b></div><div class="wp-mc"><div class="wp-st"></div><b class="">D</b></div><div class="wp-mc"><div class="wp-st"></div><b class="wp-nu">V</b></div></div></div><div class="wp-tegel wp-AANDACHTSPUNT wp-leeg" role="button" tabindex="0"><span class="wp-ib"><i></i></span><div class="wp-tx"><div class="wp-num">0<span>Aandachtspunten</span></div><div class="wp-s">Geen deze week</div></div><div class="wp-mw"><div class="wp-mc"><div class="wp-st"></div><b class="">M</b></div><div class="wp-mc"><div class="wp-st"></div><b class="">D</b></div><div class="wp-mc"><div class="wp-st"></div><b class="">W</b></div><div class="wp-mc"><div class="wp-st"></div><b class="">D</b></div><div class="wp-mc"><div class="wp-st"></div><b class="wp-nu">V</b></div></div></div></div><div class="week x-columns" id="week"></div></section>
 <section><h2>Evaluaties</h2><div class="grid" id="evals"></div></section>
 <section><h2>Interventies</h2><div class="grid" id="ivs"></div></section>
 <section><h2>Afwezigheden</h2>
