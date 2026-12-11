@@ -19,7 +19,7 @@ body{margin:0;font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif
 .day{background:#fff;border:1px solid #e3e5e8;border-radius:6px;padding:8px;min-width:150px}
 .header-day-selection{text-align:center;margin-bottom:8px;font-weight:600}.wp-dagbalk{display:flex;justify-content:center;gap:3px}.wp-dagbalk i{width:12px;height:3px;background:#0a6ebd}
 .day .slots{display:grid;gap:6px}
-.agenda-punt{background:var(--agenda-kleur);padding:6px 8px;border-radius:4px}
+.agenda-punt{position:relative;height:118px;overflow:hidden;background:var(--agenda-kleur);padding:6px 8px;border-radius:4px}
 .wp-r1{display:flex;gap:6px;align-items:baseline;flex-wrap:wrap}
 .vak-naam{font-weight:600}
 .wp-lok,.wp-init{font-size:11px;color:#555}
@@ -210,28 +210,43 @@ html.swr-on ::selection {
   color: var(--swr-ink);
 }
 
-html.swr-on .agenda-punt.wp-blok {
+html.swr-on body .agenda-punt.wp-blok:not(#swr-x) {
   box-sizing: border-box !important;
-  background: color-mix(in srgb, var(--agenda-kleur, #888) 5%, var(--swr-card)) !important;
+  isolation: isolate !important;
+  container: swr-blok / size;
+  min-height: 40px;
+  background: transparent !important;
   color: var(--swr-ink) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 7px 12px 6px 11px !important;
+  overflow: hidden !important;
+  transition: transform 160ms ease;
+}
+
+html.swr-on body .agenda-punt.wp-blok:not(#swr-x)::before {
+  content: "" !important;
+  position: absolute !important;
+  inset: 2px 4px 2px 0 !important;
+  z-index: -1 !important;
+  display: block !important;
+  background: color-mix(in srgb, var(--agenda-kleur, #888) 5%, var(--swr-card)) !important;
   border: 1px solid var(--swr-line) !important;
   border-left: 3px solid var(--agenda-kleur, var(--swr-ink-faint)) !important;
   border-radius: 7px !important;
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 6px 16px -10px rgba(0, 0, 0, 0.7) !important;
-  padding: 6px 9px !important;
-  overflow: hidden !important;
-  transition: background-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset !important;
+  pointer-events: none !important;
+  transition: background-color 160ms ease;
 }
 
-html.swr-on .agenda-punt.wp-blok:hover {
-  background: color-mix(in srgb, var(--agenda-kleur, #888) 8%, var(--swr-card-hover)) !important;
-  transform: translateY(-1px);
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 10px 22px -12px rgba(0, 0, 0, 0.85) !important;
+html.swr-on body .agenda-punt.wp-blok:not(#swr-x):hover::before {
+  background: color-mix(in srgb, var(--agenda-kleur, #888) 9%, var(--swr-card-hover)) !important;
 }
 
-html.swr-on .agenda-punt.wp-blok:has(.wp-TOETS) {
+html.swr-on body .agenda-punt.wp-blok:not(#swr-x):has(.wp-TOETS)::before {
   border-left-color: var(--swr-brass) !important;
-  background: linear-gradient(90deg, var(--swr-brass-soft), transparent 55%), var(--swr-card) !important;
+  background: linear-gradient(90deg, var(--swr-brass-soft), transparent 60%), var(--swr-card) !important;
 }
 
 html.swr-on .agenda-punt .wp-r1 {
@@ -659,14 +674,16 @@ html.swr-on .day-column {
   border-color: var(--swr-line) !important;
 }
 
-html.swr-on .a-moment.vakantie {
+html.swr-on body .a-moment.vakantie:not(#swr-x) {
+  clip-path: inset(2px 4px 2px 0 round 8px);
   display: flex !important;
   align-items: flex-start !important;
   justify-content: center !important;
   padding-top: 18px !important;
-  background-color: rgba(233, 225, 210, 0.02) !important;
+  box-shadow: none !important;
+  background-color: #1a1916 !important;
   background-image: repeating-linear-gradient(135deg, transparent 0 10px, rgba(233, 225, 210, 0.035) 10px 11px) !important;
-  border: 1px dashed rgba(233, 225, 210, 0.1) !important;
+  border: 0 !important;
   border-radius: 8px !important;
   color: var(--swr-ink-faint) !important;
   font-family: var(--swr-serif) !important;
@@ -947,12 +964,53 @@ html.swr-on .pwa-doc-row:hover .pwa-doc-download i {
   color: var(--swr-brass) !important;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html.swr-on .agenda-punt.wp-blok {
-    transition: none;
+html.swr-on body .agenda-punt .vak-naam:not(#swr-x) {
+  font-size: 13.5px !important;
+  line-height: 1.25 !important;
+}
+
+html.swr-on body .agenda-punt .wp-lok:not(#swr-x) {
+  font-size: 10.5px !important;
+  line-height: 1.3 !important;
+}
+
+html.swr-on body .agenda-punt .wp-init:not(#swr-x) {
+  height: 18px !important;
+  min-width: 20px !important;
+  padding: 0 5px !important;
+  font-size: 9.5px !important;
+}
+
+html.swr-on body .agenda-punt .wp-chip:not(#swr-x) {
+  margin-top: 4px !important;
+  padding: 1px 9px !important;
+  font-size: 10.5px !important;
+  line-height: 1.5 !important;
+  gap: 6px !important;
+}
+
+@container swr-blok (max-height: 108px) {
+  html.swr-on body .agenda-punt .wp-r1:not(#swr-x) {
+    flex-wrap: nowrap !important;
   }
-  html.swr-on .agenda-punt.wp-blok:hover {
-    transform: none;
+  html.swr-on body .agenda-punt .vak-naam:not(#swr-x) {
+    flex: 1 1 0 !important;
+  }
+  html.swr-on body .agenda-punt .wp-lok:not(#swr-x) {
+    display: none !important;
+  }
+}
+
+@container swr-blok (max-height: 64px) {
+  html.swr-on body .agenda-punt .wp-chip:not(#swr-x) {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.swr-on body .agenda-punt.wp-blok:not(#swr-x),
+  html.swr-on body .agenda-punt.wp-blok:not(#swr-x)::before {
+    transition: none;
   }
 }
 
