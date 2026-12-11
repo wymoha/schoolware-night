@@ -981,6 +981,181 @@ html.swr-on .day-column.is-vandaag .header-day-selection:has(.wp-TOETS:not(.wp-k
   box-shadow: inset 0 0 0 1px rgba(201, 164, 92, 0.45), inset 0 -2px 0 var(--swr-brass) !important;
 }
 
+html.swr-on body :is([class*="fiche"], [class*="detail"]) :is(a, h1, h2, h3, h4, h5, h6, span, div, p, small):not(#swr-x):where(:not([class*="af-"], [class*="wp-"], .label, [class*="badge"])) {
+  color: var(--swr-ink);
+}
+
+html.swr-on body :is([class*="fiche"], [class*="detail"]) :is(h1, h2, h3, h4, [class*="titel"], [class*="title"]):not(#swr-x):where(:not([class*="af-"])) {
+  font-family: var(--swr-serif) !important;
+  color: var(--swr-ink) !important;
+}
+
+html.swr-on body :is([class*="fiche"], [class*="detail"]) a:not(#swr-x),
+html.swr-on body :is(.text-primary, [class*="text-primary"], .text-dark, [class*="text-dark"], .link, [class*="link"]):not(#swr-x):where(:not([class*="btn"], [class*="button"])) {
+  color: var(--swr-ink) !important;
+  text-decoration-color: rgba(233, 225, 210, 0.3);
+}
+
+html.swr-on body :is([class*="fiche"], [class*="detail"]) :is(.text-danger, [class*="danger"], [class*="toets" i], [class*="TOETS"]):not(#swr-x):where(:not(.af-punt)) {
+  color: #e3c68b !important;
+}
+
+html.swr-on body :is([class*="fiche"], [class*="detail"]) :is(.text-muted, [class*="muted"], [class*="tijd"], [class*="time"]):not(#swr-x) {
+  color: var(--swr-ink-soft) !important;
+}
+
+html.swr-on body .af-punt:not(#swr-x) {
+  margin-bottom: 10px !important;
+  background-color: var(--swr-card) !important;
+  border: 1px solid var(--swr-line) !important;
+  border-left: 3px solid var(--swr-ink-faint) !important;
+  border-radius: 9px !important;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 8px 20px -14px rgba(0, 0, 0, 0.8) !important;
+  overflow: hidden !important;
+}
+
+html.swr-on body .af-punt.wp-TOETS:not(#swr-x) {
+  border-left-color: var(--swr-brass) !important;
+  background: linear-gradient(90deg, var(--swr-brass-soft), transparent 45%), var(--swr-card) !important;
+}
+
+html.swr-on body .af-punt .af-pk:not(#swr-x) {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  padding: 12px 14px !important;
+  background: transparent !important;
+}
+
+html.swr-on body .af-punt .af-ib:not(#swr-x) {
+  flex: none !important;
+  display: grid !important;
+  place-items: center !important;
+  width: 34px !important;
+  height: 34px !important;
+  border-radius: 8px !important;
+  background: rgba(233, 225, 210, 0.05) !important;
+  border: 1px solid var(--swr-line) !important;
+  filter: none !important;
+}
+
+html.swr-on body .af-punt .af-ib i:not(#swr-x) {
+  color: var(--swr-ink-soft) !important;
+}
+
+html.swr-on body .af-punt.wp-TOETS .af-ib:not(#swr-x) {
+  background: var(--swr-brass-soft) !important;
+  border-color: rgba(201, 164, 92, 0.35) !important;
+}
+
+html.swr-on body .af-punt.wp-TOETS .af-ib i:not(#swr-x) {
+  color: var(--swr-brass) !important;
+}
+
+html.swr-on body .af-punt .af-pm:not(#swr-x) {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  background: transparent !important;
+}
+
+html.swr-on body .af-punt .af-soort:not(#swr-x) {
+  font-family: var(--swr-sans) !important;
+  font-size: 10.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--swr-ink-soft) !important;
+}
+
+html.swr-on body .af-punt.wp-TOETS .af-soort:not(#swr-x) {
+  color: #e3c68b !important;
+}
+
+html.swr-on body .af-punt .af-titel:not(#swr-x) {
+  margin: 2px 0 !important;
+  font-family: var(--swr-serif) !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  line-height: 1.35 !important;
+  color: var(--swr-ink) !important;
+}
+
+html.swr-on body .af-punt .af-wan:not(#swr-x) {
+  font-family: var(--swr-sans) !important;
+  font-size: 12px !important;
+  color: var(--swr-ink-faint) !important;
+}
+
+html.swr-on body .af-punt .af-vink:not(#swr-x) {
+  flex: none !important;
+  width: 22px !important;
+  height: 22px !important;
+  border-radius: 50% !important;
+  background: transparent !important;
+  border: 1.5px solid rgba(233, 225, 210, 0.3) !important;
+}
+
+html.swr-on body .af-punt .af-vink[aria-checked="true"]:not(#swr-x) {
+  background: rgba(143, 174, 126, 0.25) !important;
+  border-color: #8fae7e !important;
+  color: #a9c69a !important;
+}
+
+html.swr-on body .af-punt .af-vink:focus-visible:not(#swr-x) {
+  outline: 2px solid var(--swr-brass) !important;
+  outline-offset: 2px !important;
+}
+
+html.swr-on body .af-punt .af-chev:not(#swr-x) {
+  color: var(--swr-ink-faint) !important;
+}
+
+html.swr-on body .af-punt .af-pb:not(#swr-x) {
+  padding: 0 14px 12px 60px !important;
+  background: transparent !important;
+}
+
+html.swr-on body .af-punt .af-tekst:not(#swr-x),
+html.swr-on body .af-punt .af-tekst *:not(#swr-x) {
+  color: var(--swr-ink-soft) !important;
+  background: transparent !important;
+}
+
+html.swr-on body .af-punt .af-voet:not(#swr-x) {
+  display: flex !important;
+  gap: 8px !important;
+  margin-top: 8px !important;
+  background: transparent !important;
+}
+
+html.swr-on body .default-button.secondary-button:not(#swr-x) {
+  align-items: center !important;
+  gap: 6px !important;
+  padding: 6px 12px !important;
+  border-radius: 999px !important;
+  background-color: rgba(233, 225, 210, 0.05) !important;
+  border: 1px solid rgba(233, 225, 210, 0.16) !important;
+  color: var(--swr-ink) !important;
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+html.swr-on body .default-button.secondary-button:not(#swr-x):hover {
+  border-color: rgba(201, 164, 92, 0.55) !important;
+  background-color: var(--swr-brass-soft) !important;
+}
+
+html.swr-on body .default-button.secondary-button :is(.label, .regular-icon, i):not(#swr-x) {
+  background: transparent !important;
+  color: var(--swr-ink) !important;
+  border: 0 !important;
+}
+
+html.swr-on body :is(a, button, [role="button"], [role="checkbox"], [tabindex]:not([tabindex="-1"]), input, select, textarea, .fa-WISA-hand-cursor):focus-visible:not(#swr-x) {
+  outline: 2px solid var(--swr-brass) !important;
+  outline-offset: 2px !important;
+  border-radius: 6px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html.swr-on body .agenda-punt.wp-blok:not(#swr-x),
   html.swr-on body .agenda-punt.wp-blok:not(#swr-x)::before {
